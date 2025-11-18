@@ -1,0 +1,94 @@
+<% layout('layout', { title: 'Головна — викладач', active: 'dashboard' }) %>
+<div class="breadcrumbs">
+  <span>Щоденник</span> ⟩ <span class="current">Головна</span>
+</div>
+
+<div class="content-header">
+  <div class="content-title-block">
+    <div class="content-title">
+      <span>Головна (викладач)</span>
+    </div>
+    <div class="content-caption">
+      Огляд предметів, груп та останніх оцінок.
+    </div>
+  </div>
+</div>
+
+<div class="content-grid">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span>👩‍🏫 Журнал викладача</span>
+        <span class="card-title-badge">Демо-режим</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="metrics-row">
+        <div class="metric">
+          <div class="metric-label">Предметів</div>
+          <div class="metric-value">
+            <span><%= summary.subject_count %></span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Груп у роботі</div>
+          <div class="metric-value">
+            <span><%= summary.group_count %></span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Записів в журналі</div>
+          <div class="metric-value">
+            <span><%= summary.grade_count %></span>
+            <span class="metric-tag">демо</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper" style="margin-top:6px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Студент</th>
+              <th>Група</th>
+              <th>Предмет</th>
+              <th>Оцінка</th>
+              <th>Дата</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% grades.forEach(g => { %>
+              <tr>
+                <td><%= g.student_name %></td>
+                <td><%= g.group_name %></td>
+                <td><%= g.subject_name %></td>
+                <td>
+                  <span class="grade-pill <%= g.grade_value >= 9 ? 'grade-good' : (g.grade_value >= 7 ? 'grade-mid' : 'grade-bad') %>">
+                    <%= g.grade_value %>
+                  </span>
+                </td>
+                <td class="mini"><%= g.created_at %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span>📝 Швидкі дії</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="mini">
+        Перейдіть у розділ <strong>«Виставлення оцінок»</strong>, щоб обрати групу, предмет, студента та поставити оцінку.
+      </p>
+      <p class="mini" style="margin-top:6px;">
+        У повноцінній версії можна додати експорт у Excel, графіки успішності та сповіщення студентам.
+      </p>
+    </div>
+  </div>
+</div>

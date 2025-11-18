@@ -1,0 +1,18 @@
+{
+  "name": "college-diary-fktkt",
+  "version": "1.0.0",
+  "description": "Електронний щоденник для Фахового коледжу транспорту та комп'ютерних технологій (демо, Node.js + Express + SQLite).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "sqlite3": "^5.1.7",
+    "connect-sqlite3": "^0.9.0"
+  }
+}

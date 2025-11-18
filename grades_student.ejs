@@ -1,0 +1,92 @@
+<% layout('layout', { title: 'Оцінки — студент', active: 'grades' }) %>
+<div class="breadcrumbs">
+  <span>Щоденник</span> ⟩ <span class="current">Оцінки</span>
+</div>
+
+<div class="content-header">
+  <div class="content-title-block">
+    <div class="content-title">
+      <span>Оцінки</span>
+    </div>
+    <div class="content-caption">
+      Таблиця оцінок по предметах та короткий аналіз успішності.
+    </div>
+  </div>
+</div>
+
+<div class="content-grid">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span>📊 Таблиця оцінок</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Предмет</th>
+              <th>Викладач</th>
+              <th>Сер. бал</th>
+              <th>Остання оцінка</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% grades.forEach(g => { %>
+              <tr>
+                <td><%= g.subject_name %></td>
+                <td><%= g.teacher_name %></td>
+                <td>
+                  <span class="grade-pill <%= g.avg_grade >= 9 ? 'grade-good' : (g.avg_grade >= 7 ? 'grade-mid' : 'grade-bad') %>">
+                    <%= g.avg_grade %>
+                  </span>
+                </td>
+                <td>
+                  <span class="grade-pill <%= g.last_grade >= 9 ? 'grade-good' : (g.last_grade >= 7 ? 'grade-mid' : 'grade-bad') %>">
+                    <%= g.last_grade %>
+                  </span>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span>📈 Аналіз успішності</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="metrics-row">
+        <div class="metric">
+          <div class="metric-label">Середній бал</div>
+          <div class="metric-value">
+            <span><%= summary.avg_grade.toFixed(1) %></span>
+            <span class="metric-tag">/ 12</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Відвідуваність</div>
+          <div class="metric-value">
+            <span><%= summary.attendance %>%</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Ризики</div>
+          <div class="metric-value">
+            <span><%= summary.risk_count %></span>
+            <span class="metric-tag">предмети</span>
+          </div>
+        </div>
+      </div>
+      <div class="mini" style="margin-top:8px;">
+        У реальній системі тут можна побудувати графіки змін оцінок, фільтрувати періоди та експортувати дані у PDF/Excel.
+      </div>
+    </div>
+  </div>
+</div>

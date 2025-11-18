@@ -1,0 +1,26 @@
+<% layout('layout', { title: 'Вхід до електронного щоденника', active: null }) %>
+<div class="login-wrapper">
+  <div class="login-card">
+    <h1>Вхід</h1>
+    <p class="login-subtitle">Електронний щоденник ФКТКТ, м. Чернігів</p>
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <form method="post" action="/login" class="login-form">
+      <label>
+        Email
+        <input type="email" name="email" placeholder="student@demo.local" required />
+      </label>
+      <label>
+        Пароль
+        <input type="password" name="password" placeholder="••••••••" required />
+      </label>
+      <button type="submit" class="btn btn-full">Увійти</button>
+    </form>
+    <div class="login-demo">
+      <div class="badge">Демо-доступ</div>
+      <p>Студент: <code>student@demo.local</code> / <code>student123</code></p>
+      <p>Викладач: <code>teacher@demo.local</code> / <code>teacher123</code></p>
+    </div>
+  </div>
+</div>

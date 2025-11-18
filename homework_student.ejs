@@ -1,0 +1,50 @@
+<% layout('layout', { title: 'Домашні завдання — студент', active: 'homework' }) %>
+<div class="breadcrumbs">
+  <span>Щоденник</span> ⟩ <span class="current">Домашні завдання</span>
+</div>
+
+<div class="content-header">
+  <div class="content-title-block">
+    <div class="content-title">
+      <span>Домашні завдання</span>
+    </div>
+    <div class="content-caption">
+      Завдання по предметах з дедлайнами та статусом виконання.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">
+      <span>📚 Список завдань</span>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="hw-list">
+      <% homework.forEach(hw => { %>
+        <div class="hw-item">
+          <div class="hw-top">
+            <div class="hw-subject"><%= hw.subject_name %> — <%= hw.title %></div>
+            <div class="status-pill 
+              <%= hw.status === 'done' ? 'status-done' : (hw.status === 'late' ? 'status-late' : 'status-pending') %>">
+              <%= hw.status === 'done' ? 'Здано' : (hw.status === 'late' ? 'Прострочено' : 'Виконується') %>
+            </div>
+          </div>
+          <div class="hw-bottom">
+            <div class="hw-due">
+              <span class="label">До</span>
+              <span class="date"><%= hw.due_date %></span>
+            </div>
+            <form method="post" action="/homework/<%= hw.id %>/done" class="hw-actions">
+              <% if (hw.status !== 'done') { %>
+                <button type="submit" class="btn-ghost">Відмітити як виконане</button>
+              <% } %>
+            </form>
+          </div>
+          <div class="mini"><%= hw.description %></div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</div>

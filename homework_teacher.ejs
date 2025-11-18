@@ -1,0 +1,94 @@
+<% layout('layout', { title: 'Домашні завдання — викладач', active: 't-homework' }) %>
+<div class="breadcrumbs">
+  <span>Щоденник</span> ⟩ <span class="current">Домашні завдання (викладач)</span>
+</div>
+
+<div class="content-header">
+  <div class="content-title-block">
+    <div class="content-title">
+      <span>Домашні завдання (викладач)</span>
+    </div>
+    <div class="content-caption">
+      Створюйте завдання для груп та предметів.
+    </div>
+  </div>
+</div>
+
+<div class="content-grid">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span>📝 Нове завдання</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <form method="post" action="/teacher/homework" class="teacher-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Предмет</label>
+            <select name="subject_id">
+              <% subjects.forEach(s => { %>
+                <option value="<%= s.id %>"><%= s.name %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Група</label>
+            <select name="group_id">
+              <% groups.forEach(g => { %>
+                <option value="<%= g.id %>"><%= g.name %></option>
+              <% }) %>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-top:6px;">
+          <div class="form-field">
+            <label>Назва завдання</label>
+            <input type="text" name="title" required />
+          </div>
+          <div class="form-field">
+            <label>Строк здачі</label>
+            <input type="date" name="due_date" required />
+          </div>
+        </div>
+        <div class="form-field" style="margin-top:6px;">
+          <label>Опис</label>
+          <textarea name="description" rows="3"></textarea>
+        </div>
+        <div class="teacher-actions-row" style="margin-top:8px;">
+          <button type="submit" class="btn">Створити</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span>📚 Поточні завдання</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="hw-list">
+        <% homework.forEach(hw => { %>
+          <div class="hw-item">
+            <div class="hw-top">
+              <div class="hw-subject"><%= hw.subject_name %> — <%= hw.title %></div>
+              <div class="status-pill 
+                <%= hw.status === 'done' ? 'status-done' : (hw.status === 'late' ? 'status-late' : 'status-pending') %>">
+                <%= hw.status === 'done' ? 'Здано' : (hw.status === 'late' ? 'Прострочено' : 'Виконується') %>
+              </div>
+            </div>
+            <div class="hw-bottom">
+              <div class="hw-due">
+                <span class="label">До</span>
+                <span class="date"><%= hw.due_date %></span>
+              </div>
+              <div class="mini"><%= hw.description %></div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</div>

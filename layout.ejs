@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title || "Електронний щоденник" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/public/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="logo-circle">
+        <div class="logo-inner">ЕК</div>
+      </div>
+      <div class="header-text">
+        <div class="header-title">Електронний щоденник</div>
+        <div class="header-subtitle">Фаховий коледж транспорту та комп'ютерних технологій, м. Чернігів</div>
+      </div>
+      <% if (currentUser) { %>
+      <div class="header-controls">
+        <div class="pill">
+          <span class="pill-badge"><%= currentUser.role === 'student' ? 'Студент' : 'Викладач' %></span>
+          <span>
+            <%= currentUser.role === 'student' ? "Група" : "Роль" %>:
+            <strong>
+              <% if (currentUser.role === 'student') { %>
+                <%= currentUser.group_id ? 'КТ-21' : '' %>
+              <% } else { %>
+                Викладач
+              <% } %>
+            </strong>
+          </span>
+        </div>
+        <div class="user-box">
+          <div class="user-avatar"><%= (currentUser.name || 'U')[0] %></div>
+          <div class="user-meta">
+            <div class="user-name"><%= currentUser.name %></div>
+            <div class="user-role"><%= currentUser.role === 'student' ? 'Студент' : 'Викладач' %></div>
+          </div>
+        </div>
+      </div>
+      <% } %>
+    </header>
+
+    <% if (currentUser) { %>
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-section-label">Розділи</div>
+        <div class="nav-list">
+          <a href="/dashboard" class="nav-btn <%= active === 'dashboard' ? 'active' : '' %>">
+            <span class="icon">🏠</span>
+            <span class="label">Головна</span>
+          </a>
+          <% if (currentUser.role === 'student') { %>
+          <a href="/grades" class="nav-btn <%= active === 'grades' ? 'active' : '' %>">
+            <span class="icon">📊</span>
+            <span class="label">Оцінки</span>
+          </a>
+          <a href="/homework" class="nav-btn <%= active === 'homework' ? 'active' : '' %>">
+            <span class="icon">📚</span>
+            <span class="label">Домашні завдання</span>
+          </a>
+          <% } else if (currentUser.role === 'teacher') { %>
+          <a href="/teacher/grades" class="nav-btn <%= active === 't-grades' ? 'active' : '' %>">
+            <span class="icon">✅</span>
+            <span class="label">Виставлення оцінок</span>
+          </a>
+          <a href="/teacher/homework" class="nav-btn <%= active === 't-homework' ? 'active' : '' %>">
+            <span class="icon">📝</span>
+            <span class="label">Домашні завдання</span>
+          </a>
+          <% } %>
+          <a href="/logout" class="nav-btn">
+            <span class="icon">🚪</span>
+            <span class="label">Вийти</span>
+          </a>
+        </div>
+        <div class="sidebar-card">
+          <strong>Демо-режим</strong>
+          <span>Дані зберігаються у локальній SQLite-базі. Для реальної установки потрібно підключити сервер БД.</span>
+        </div>
+      </aside>
+
+      <section class="content">
+        <%- body %>
+      </section>
+    </main>
+    <% } else { %>
+    <main class="layout layout-login">
+      <section class="content content-login">
+        <%- body %>
+      </section>
+    </main>
+    <% } %>
+
+    <div class="footer-note">
+      <span>Демо для <strong>ФКТКТ</strong>. Салатово-синій дизайн, адаптив під мобільні пристрої.</span>
+      <span class="mini">Фронтенд: HTML + CSS + JS, бекенд: Node.js + Express + SQLite.</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<% layout('layout', { title: 'Головна — студент', active: 'dashboard' }) %>
+<div class="breadcrumbs">
+  <span>Щоденник</span> ⟩ <span class="current">Головна</span>
+</div>
+
+<div class="content-header">
+  <div class="content-title-block">
+    <div class="content-title">
+      <span>Головна (студент)</span>
+    </div>
+    <div class="content-caption">
+      Огляд успішності, завдань та розкладу на сьогодні.
+    </div>
+  </div>
+</div>
+
+<div class="content-grid">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span>📊 Успішність</span>
+        <span class="card-title-badge">Група КТ-21</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="metrics-row">
+        <div class="metric">
+          <div class="metric-label">Середній бал</div>
+          <div class="metric-value">
+            <span><%= summary.avg_grade.toFixed(1) %></span>
+            <span class="metric-tag">/ 12</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Відвідуваність</div>
+          <div class="metric-value">
+            <span><%= summary.attendance %>%</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Ризики по предметах</div>
+          <div class="metric-value">
+            <span><%= summary.risk_count %></span>
+            <span class="metric-tag">попередження</span>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrapper" style="margin-top:6px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Предмет</th>
+              <th>Викладач</th>
+              <th>Сер. бал</th>
+              <th>Остання оцінка</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% grades.forEach(g => { %>
+              <tr>
+                <td><%= g.subject_name %></td>
+                <td><%= g.teacher_name %></td>
+                <td>
+                  <span class="grade-pill <%= g.avg_grade >= 9 ? 'grade-good' : (g.avg_grade >= 7 ? 'grade-mid' : 'grade-bad') %>">
+                    <%= g.avg_grade %>
+                  </span>
+                </td>
+                <td>
+                  <span class="grade-pill <%= g.last_grade >= 9 ? 'grade-good' : (g.last_grade >= 7 ? 'grade-mid' : 'grade-bad') %>">
+                    <%= g.last_grade %>
+                  </span>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span>📚 Завдання та розклад</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="badge">Домашні завдання</div>
+      <div class="hw-list" style="margin-top:6px;">
+        <% homework.forEach(hw => { %>
+          <div class="hw-item">
+            <div class="hw-top">
+              <div class="hw-subject"><%= hw.subject_name %></div>
+              <div class="status-pill 
+                <%= hw.status === 'done' ? 'status-done' : (hw.status === 'late' ? 'status-late' : 'status-pending') %>">
+                <%= hw.status === 'done' ? 'Здано' : (hw.status === 'late' ? 'Прострочено' : 'Виконується') %>
+              </div>
+            </div>
+            <div class="hw-bottom">
+              <div class="hw-due">
+                <span class="label">До</span>
+                <span class="date"><%= hw.due_date %></span>
+              </div>
+              <div class="mini"><%= hw.title %></div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="badge" style="margin-top:10px;">Розклад на сьогодні</div>
+      <div class="hw-list" style="margin-top:6px; max-height:140px;">
+        <% schedule.forEach(lesson => { %>
+          <div class="hw-item">
+            <div class="hw-top">
+              <div class="hw-subject"><%= lesson.subject %></div>
+              <div class="mini"><%= lesson.lesson_type %></div>
+            </div>
+            <div class="hw-bottom">
+              <span><%= lesson.time %></span>
+              <span class="mini"><%= lesson.room %></span>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</div>
